@@ -1,0 +1,205 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-glow: var(--primary-glow);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --radius: 1rem;
+
+  /* Spider-Verse — Brand New Day */
+  --background: oklch(0.15 0.06 268);
+  --foreground: oklch(0.97 0.01 260);
+
+  --card: oklch(0.21 0.07 268);
+  --card-foreground: oklch(0.97 0.01 260);
+
+  --popover: oklch(0.21 0.07 268);
+  --popover-foreground: oklch(0.97 0.01 260);
+
+  --primary: oklch(0.58 0.24 27);
+  --primary-foreground: oklch(0.98 0.01 60);
+  --primary-glow: oklch(0.72 0.21 30);
+
+  --secondary: oklch(0.27 0.09 265);
+  --secondary-foreground: oklch(0.97 0.01 260);
+
+  --muted: oklch(0.25 0.07 266);
+  --muted-foreground: oklch(0.75 0.05 265);
+
+  --accent: oklch(0.68 0.19 255);
+  --accent-foreground: oklch(0.15 0.06 268);
+
+  --destructive: oklch(0.6 0.25 22);
+  --destructive-foreground: oklch(0.98 0.01 60);
+
+  --success: oklch(0.74 0.16 150);
+  --success-foreground: oklch(0.15 0.06 268);
+
+  --border: oklch(0.33 0.09 265);
+  --input: oklch(0.25 0.07 266);
+  --ring: oklch(0.62 0.23 27);
+
+  --web-line: oklch(0.95 0.02 260 / 0.5);
+
+  --gradient-hero: radial-gradient(ellipse at top left, oklch(0.55 0.25 27 / 0.4), transparent 58%),
+    radial-gradient(ellipse at bottom right, oklch(0.5 0.22 262 / 0.42), transparent 55%),
+    linear-gradient(180deg, oklch(0.15 0.06 268), oklch(0.1 0.05 265));
+  --gradient-primary: linear-gradient(135deg, oklch(0.55 0.25 25), oklch(0.5 0.22 262));
+  --gradient-card: linear-gradient(160deg, oklch(0.23 0.08 268 / 0.92), oklch(0.17 0.06 265 / 0.92));
+
+  --shadow-glow: 0 0 60px -10px oklch(0.6 0.25 27 / 0.6);
+  --shadow-card: 0 20px 60px -20px oklch(0.05 0.05 265 / 0.85);
+}
+
+.dark {
+  /* Same palette — site is dark by default */
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html, body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer utilities {
+  .bg-hero {
+    background: var(--gradient-hero);
+  }
+  .bg-gradient-primary {
+    background: var(--gradient-primary);
+  }
+  .bg-gradient-card {
+    background: var(--gradient-card);
+  }
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+  .text-gradient {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  /* Spider-suit webbing overlay */
+  .web-mesh {
+    background-image:
+      repeating-linear-gradient(60deg, var(--web-line) 0 1.5px, transparent 1.5px 38px),
+      repeating-linear-gradient(-60deg, var(--web-line) 0 1.5px, transparent 1.5px 38px),
+      repeating-linear-gradient(0deg, var(--web-line) 0 1.5px, transparent 1.5px 38px);
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 30px -5px oklch(0.6 0.25 27 / 0.45); }
+  50% { box-shadow: 0 0 60px 0px oklch(0.55 0.22 262 / 0.7); }
+}
+.animate-float { animation: float 6s ease-in-out infinite; }
+.animate-pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }
+
+@keyframes pop-correct {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.04); box-shadow: 0 0 0 6px oklch(0.75 0.18 155 / 0.25); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 transparent; }
+}
+@keyframes shake-wrong {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+@keyframes slide-up-in {
+  0% { opacity: 0; transform: translateY(12px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+.animate-pop-correct { animation: pop-correct 0.55s ease-out; }
+.animate-shake-wrong { animation: shake-wrong 0.45s ease-in-out; }
+.animate-slide-up-in { animation: slide-up-in 0.35s ease-out; }
+
+/* ── Spidey FX ───────────────────────────────── */
+@keyframes web-shot {
+  0% { transform: translate(-50%, -50%) scale(0.15) rotate(0deg); opacity: 0; }
+  25% { opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(1) rotate(35deg); opacity: 0; }
+}
+.spidey-splat {
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none;
+  width: 140px;
+  height: 140px;
+  animation: web-shot 0.6s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+}
+
+@keyframes thread-sway {
+  0%, 100% { transform: rotate(-1.2deg); }
+  50% { transform: rotate(1.2deg); }
+}
+.spidey-thread {
+  transform-origin: top center;
+  animation: thread-sway 7s ease-in-out infinite;
+}
+
+@keyframes spidey-tingle {
+  0%, 100% { opacity: 0.25; transform: scale(1); }
+  50% { opacity: 0.7; transform: scale(1.08); }
+}
+.animate-tingle { animation: spidey-tingle 2.2s ease-in-out infinite; }
+
+
+@keyframes fade-in {
+  0% { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in { animation: fade-in 0.5s ease-out both; }
